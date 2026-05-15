@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fire Detection System</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#111827;
+            color:white;
+            text-align:center;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            margin-top:30px;
+            background:#1f2937;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px black;
+        }
+
+        h1{
+            color:#ff4444;
+        }
+
+        button{
+            padding:12px 20px;
+            margin:10px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .start{
+            background:green;
+            color:white;
+        }
+
+        .stop{
+            background:red;
+            color:white;
+        }
+
+        .upload{
+            background:orange;
+            color:white;
+        }
+
+        #status{
+            margin-top:20px;
+            font-size:22px;
+            color:yellow;
+        }
+
+        img, video{
+            width:80%;
+            max-height:400px;
+            margin-top:20px;
+            border-radius:10px;
+            border:3px solid white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔥 Fire Detection System</h1>
+
+    <!-- Upload Image -->
+    <input type="file" id="imageInput" accept="image/*">
+
+    <br>
+
+    <button class="upload" onclick="uploadImage()">
+        Upload Image
+    </button>
+
+    <button class="start" onclick="startCamera()">
+        Start Live CCTV
+    </button>
+
+    <button class="stop" onclick="stopCamera()">
+        Stop CCTV
+    </button>
+
+    <div id="status">
+        System Status : OFF
+    </div>
+
+    <!-- Image Preview -->
+    <img id="preview" style="display:none;">
+
+    <!-- Live Camera -->
+    <video id="video" autoplay style="display:none;"></video>
+
+</div>
+
+<script>
+
+    let video = document.getElementById("video");
+
+    // Upload Image
+    function uploadImage(){
+
+        let file = document.getElementById("imageInput").files[0];
+
+        if(file){
+
+            let reader = new FileReader();
+
+            reader.onload = function(e){
+
+                let img = document.getElementById("preview");
+
+                img.src = e.target.result;
+
+                img.style.display = "block";
+
+                document.getElementById("status").innerHTML =
+                "🔥 Fire Detection Checking Image...";
+            }
+
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Start CCTV Camera
+    async function startCamera(){
+
+        try{
+
+            let stream = await navigator.mediaDevices.getUserMedia({
+                video:true
+            });
+
+            video.srcObject = stream;
+
+            video.style.display = "block";
+
+            document.getElementById("status").innerHTML =
+            "📹 Live CCTV Started";
+
+        }
+        catch(error){
+
+            alert("Camera Access Denied");
+
+        }
+    }
+
+    // Stop Camera
+    function stopCamera(){
+
+        let stream = video.srcObject;
+
+        let tracks = stream.getTracks();
+
+        tracks.forEach(track => track.stop());
+
+        video.style.display = "none";
+
+        document.getElementById("status").innerHTML =
+        "System Status : OFF";
+    }
+
+</script>
+
+</body>
+</html>
