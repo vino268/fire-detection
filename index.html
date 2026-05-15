@@ -91,42 +91,53 @@
 
         /* Buttons */
 
-        .btn{
-            padding:14px 28px;
-            border:none;
-            border-radius:30px;
-            margin:10px;
-            cursor:pointer;
-            font-size:16px;
-            transition:0.3s;
-            font-weight:600;
-        }
+       /* Modern Button Style */
 
-        .start{
-            background:#16a34a;
-            color:white;
-        }
+.btn{
+    padding:14px 32px;
+    border:none;
+    border-radius:50px;
+    margin:12px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:600;
+    color:white;
+    transition:0.4s;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
 
-        .start:hover{
-            background:#15803d;
-            transform:scale(1.05);
-        }
+/* Start Button - Blue */
 
-        .stop{
-            background:#dc2626;
-            color:white;
-        }
+.start{
+    background:linear-gradient(to right,#2563eb,#3b82f6);
+}
 
-        .stop:hover{
-            background:#b91c1c;
-            transform:scale(1.05);
-        }
+.start:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 8px 20px rgba(59,130,246,0.5);
+}
 
-        .upload{
-            background:#f59e0b;
-            color:white;
-        }
+/* Stop Button - Orange */
 
+.stop{
+    background:linear-gradient(to right,#ea580c,#f97316);
+}
+
+.stop:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 8px 20px rgba(249,115,22,0.5);
+}
+
+/* Upload Button - Orange Yellow */
+
+.upload{
+    background:linear-gradient(to right,#f59e0b,#fbbf24);
+}
+
+.upload:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 8px 20px rgba(251,191,36,0.5);
+}
         .upload:hover{
             background:#d97706;
             transform:scale(1.05);
