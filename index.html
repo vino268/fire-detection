@@ -1,179 +1,428 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Fire Detection System</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Fire Detection System</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <style>
 
-        body{
-            font-family: Arial;
-            background:#111827;
-            color:white;
-            text-align:center;
+        *{
             margin:0;
             padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
         }
 
-        .container{
-            width:80%;
-            margin:auto;
-            margin-top:30px;
-            background:#1f2937;
-            padding:30px;
-            border-radius:10px;
-            box-shadow:0 0 10px black;
+        body{
+            background:#0f172a;
+            color:white;
         }
 
-        h1{
-            color:#ff4444;
+        /* Navbar */
+
+        .navbar{
+            width:100%;
+            background:#111827;
+            padding:20px 8%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:sticky;
+            top:0;
         }
 
-        button{
-            padding:12px 20px;
-            margin:10px;
+        .logo{
+            font-size:28px;
+            font-weight:700;
+            color:#ff4d4d;
+        }
+
+        .menu a{
+            text-decoration:none;
+            color:white;
+            margin-left:25px;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        .menu a:hover{
+            color:#ff4d4d;
+        }
+
+        /* Hero Section */
+
+        .hero{
+            height:90vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:20px;
+            background:linear-gradient(rgba(0,0,0,0.6),
+            rgba(0,0,0,0.7)),
+            url('https://images.unsplash.com/photo-1513828583688-c52646db42da?q=80&w=1600&auto=format&fit=crop');
+            background-size:cover;
+            background-position:center;
+        }
+
+        .hero-content{
+            max-width:700px;
+        }
+
+        .hero h1{
+            font-size:55px;
+            margin-bottom:20px;
+            color:#ff4d4d;
+        }
+
+        .hero p{
+            font-size:18px;
+            line-height:30px;
+            color:#ddd;
+            margin-bottom:30px;
+        }
+
+        /* Buttons */
+
+        .btn{
+            padding:14px 28px;
             border:none;
-            border-radius:5px;
+            border-radius:30px;
+            margin:10px;
             cursor:pointer;
             font-size:16px;
+            transition:0.3s;
+            font-weight:600;
         }
 
         .start{
-            background:green;
+            background:#16a34a;
             color:white;
+        }
+
+        .start:hover{
+            background:#15803d;
+            transform:scale(1.05);
         }
 
         .stop{
-            background:red;
+            background:#dc2626;
             color:white;
+        }
+
+        .stop:hover{
+            background:#b91c1c;
+            transform:scale(1.05);
         }
 
         .upload{
-            background:orange;
+            background:#f59e0b;
             color:white;
         }
 
+        .upload:hover{
+            background:#d97706;
+            transform:scale(1.05);
+        }
+
+        /* Upload Section */
+
+        .upload-section{
+            text-align:center;
+            padding:70px 20px;
+            background:#1e293b;
+        }
+
+        .upload-section h2{
+            font-size:40px;
+            margin-bottom:20px;
+            color:#ff4d4d;
+        }
+
+        .upload-section p{
+            color:#ccc;
+            margin-bottom:30px;
+        }
+
+        input[type="file"]{
+            margin:20px;
+            color:white;
+        }
+
+        /* Status */
+
         #status{
             margin-top:20px;
-            font-size:22px;
+            font-size:24px;
             color:yellow;
+            font-weight:600;
         }
+
+        /* Image & Video */
 
         img, video{
             width:80%;
-            max-height:400px;
-            margin-top:20px;
-            border-radius:10px;
-            border:3px solid white;
+            max-width:700px;
+            margin-top:30px;
+            border-radius:20px;
+            border:4px solid white;
+            box-shadow:0 0 20px black;
+        }
+
+        /* Features */
+
+        .features{
+            padding:80px 8%;
+            background:#0f172a;
+        }
+
+        .features h2{
+            text-align:center;
+            font-size:42px;
+            margin-bottom:50px;
+            color:#ff4d4d;
+        }
+
+        .feature-box{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+        }
+
+        .card{
+            background:#1e293b;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card h3{
+            margin:20px 0;
+            color:#ff4d4d;
+        }
+
+        .card p{
+            color:#ccc;
+            line-height:28px;
+        }
+
+        /* Footer */
+
+        footer{
+            background:#111827;
+            padding:20px;
+            text-align:center;
+            color:#aaa;
         }
 
     </style>
-
 </head>
 
 <body>
 
-<div class="container">
+    <!-- Navbar -->
 
-    <h1>🔥 Fire Detection System</h1>
+    <div class="navbar">
 
-    <!-- Upload Image -->
-    <input type="file" id="imageInput" accept="image/*">
+        <div class="logo">
+            🔥 Fire Detection
+        </div>
 
-    <br>
+        <div class="menu">
+            <a href="#">Home</a>
+            <a href="#">Detection</a>
+            <a href="#">Features</a>
+            <a href="#">Contact</a>
+        </div>
 
-    <button class="upload" onclick="uploadImage()">
-        Upload Image
-    </button>
-
-    <button class="start" onclick="startCamera()">
-        Start Live CCTV
-    </button>
-
-    <button class="stop" onclick="stopCamera()">
-        Stop CCTV
-    </button>
-
-    <div id="status">
-        System Status : OFF
     </div>
 
-    <!-- Image Preview -->
-    <img id="preview" style="display:none;">
+    <!-- Hero -->
 
-    <!-- Live Camera -->
-    <video id="video" autoplay style="display:none;"></video>
+    <section class="hero">
 
-</div>
+        <div class="hero-content">
 
-<script>
+            <h1>AI Based Fire Detection System</h1>
 
-    let video = document.getElementById("video");
+            <p>
+                Smart AI Fire Detection and Live CCTV Monitoring System
+                using Image Upload and Real-Time Camera Access for Safety
+                and Emergency Monitoring.
+            </p>
 
-    // Upload Image
-    function uploadImage(){
+            <button class="btn start" onclick="startCamera()">
+                Start CCTV
+            </button>
 
-        let file = document.getElementById("imageInput").files[0];
+            <button class="btn stop" onclick="stopCamera()">
+                Stop CCTV
+            </button>
 
-        if(file){
+        </div>
 
-            let reader = new FileReader();
+    </section>
 
-            reader.onload = function(e){
+    <!-- Upload Section -->
 
-                let img = document.getElementById("preview");
+    <section class="upload-section">
 
-                img.src = e.target.result;
+        <h2>Upload Fire Image</h2>
 
-                img.style.display = "block";
+        <p>
+            Upload fire accident images and monitor live CCTV camera feed.
+        </p>
+
+        <input type="file" id="imageInput" accept="image/*">
+
+        <br>
+
+        <button class="btn upload" onclick="uploadImage()">
+            Upload Image
+        </button>
+
+        <div id="status">
+            System Status : OFF
+        </div>
+
+        <img id="preview" style="display:none;">
+
+        <video id="video" autoplay style="display:none;"></video>
+
+    </section>
+
+    <!-- Features -->
+
+    <section class="features">
+
+        <h2>System Features</h2>
+
+        <div class="feature-box">
+
+            <div class="card">
+                <h3>🔥 Fire Detection</h3>
+                <p>
+                    Detect fire using uploaded images and AI based monitoring.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>📹 Live CCTV</h3>
+                <p>
+                    Real-time camera monitoring with secure browser access.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🚨 Alert System</h3>
+                <p>
+                    Future support for alarms, SMS alerts and email alerts.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        © 2026 AI Fire Detection System | AWS Deployment Project
+    </footer>
+
+    <script>
+
+        let video = document.getElementById("video");
+
+        // Upload Image
+
+        function uploadImage(){
+
+            let file =
+            document.getElementById("imageInput").files[0];
+
+            if(file){
+
+                let reader = new FileReader();
+
+                reader.onload = function(e){
+
+                    let img =
+                    document.getElementById("preview");
+
+                    img.src = e.target.result;
+
+                    img.style.display = "block";
+
+                    document.getElementById("status").innerHTML =
+                    "🔥 Fire Detection Checking Image...";
+                }
+
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Start Camera
+
+        async function startCamera(){
+
+            try{
+
+                let stream =
+                await navigator.mediaDevices.getUserMedia({
+                    video:true
+                });
+
+                video.srcObject = stream;
+
+                video.style.display = "block";
 
                 document.getElementById("status").innerHTML =
-                "🔥 Fire Detection Checking Image...";
+                "📹 Live CCTV Started";
+
             }
 
-            reader.readAsDataURL(file);
+            catch(error){
+
+                alert("Camera Permission Denied");
+
+            }
         }
-    }
 
-    // Start CCTV Camera
-    async function startCamera(){
+        // Stop Camera
 
-        try{
+        function stopCamera(){
 
-            let stream = await navigator.mediaDevices.getUserMedia({
-                video:true
-            });
+            let stream = video.srcObject;
 
-            video.srcObject = stream;
+            if(stream){
 
-            video.style.display = "block";
+                let tracks = stream.getTracks();
+
+                tracks.forEach(track => track.stop());
+
+            }
+
+            video.style.display = "none";
 
             document.getElementById("status").innerHTML =
-            "📹 Live CCTV Started";
-
+            "System Status : OFF";
         }
-        catch(error){
 
-            alert("Camera Access Denied");
-
-        }
-    }
-
-    // Stop Camera
-    function stopCamera(){
-
-        let stream = video.srcObject;
-
-        let tracks = stream.getTracks();
-
-        tracks.forEach(track => track.stop());
-
-        video.style.display = "none";
-
-        document.getElementById("status").innerHTML =
-        "System Status : OFF";
-    }
-
-</script>
+    </script>
 
 </body>
+
 </html>
